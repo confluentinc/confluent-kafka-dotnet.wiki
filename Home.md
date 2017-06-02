@@ -1,7 +1,12 @@
-Welcome to the confluent-kafka-dotnet wiki!
 
-[Create client](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client-Creation)
+## Confluent's Client for Apache Kafka
 
-[Producing message](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Producing-messages)
+[Client Creation](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client-Creation)
 
-[Consuming message](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Consuming-messages)
+- [Configuration parameters](https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md) 
+
+[Producer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Producing-messages)
+
+[Consumer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Consuming-messages)
+
+[Presentations](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Presentations)
