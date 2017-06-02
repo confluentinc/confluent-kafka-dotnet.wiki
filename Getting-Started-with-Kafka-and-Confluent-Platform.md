@@ -1,9 +1,7 @@
 
 ### Apache Kafka vs Confluent Platform
 
-Confluent Platform is a distribution of Apache Kafka that includes some extra components.
-
-A good comparison is [here](https://www.confluent.io/product/compare/)
+Confluent Platform is a distribution of Apache Kafka that includes some extra components. A good comparison is [here](https://www.confluent.io/product/compare/).
 
 ### Resources
 
