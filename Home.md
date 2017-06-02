@@ -1,7 +1,7 @@
 
 ## Confluent's Client for Apache Kafka
 
-[Introduction to Apache Kafka / Confluent Platform](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Kafka-Confluent)
+[Introduction to Apache Kafka / Confluent Platform](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Getting-Started-with-Kafka-and-Confluent-Platform)
 
 [Client Creation](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client-Creation)
 
