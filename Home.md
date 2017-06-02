@@ -1,6 +1,8 @@
 
 ## Confluent's Client for Apache Kafka
 
+[Introduction to Apache Kafka / Confluent Platform](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Kafka-Confluent)
+
 [Client Creation](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client-Creation)
 
 - [Configuration parameters](https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md) 
