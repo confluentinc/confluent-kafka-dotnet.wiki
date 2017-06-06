@@ -17,6 +17,21 @@ Messages are sent in the same order as ProduceAsync are called. However, in case
 
 If order is critical in your use case, you will have to produce synchronously, which will reduce the throughput a lot (wait for each message to be delivered before producing the next one) You can configure some configuration to improve this, set `queue.buffering.max.ms` and `socket.blocking.max.ms` to 1.
 
+### Serialization
+Kafka use byte array for key and value. You can use serilizing producer to make the serialization easier to manage.
+
+There are two ways to use it:
+
+1) Create a `Producer<TKey, TValue>(config, keySerializer, valueSerializer)`, which will create a new client instance
+2) Call `GetSerializingProducer<TKey, Value>(keySerializer, valueSerializer)` on an existing standard `Producer`, which will use the existing producer as a proxy.
+
+If you only need to create a Producer once in your process, use 1.
+If you need multiple Producer in your application, create a single Producer instance and use 2, see [here](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client-Creation) for more information.
+
+Only base serializer are provided for now (StringSerializer, IntSerializer...) Avro serializer will be provided in the future. You can create your own serializer eaisly by implementing `Confluent.Kafka.Serialization.ISerializer`
+
+If you don't hav keys, you can use NullSerializer and provide null as key.
+
 ### Important notes
 - If librdkafka can't send the message or there was an error, ProduceAsync still work, but the Message received will have a non-null Error
 - If you active set delivery.report.only.error or call ProduceAsync with disableDeliveryCallback, librdkafka will not call callbacks on successfull produced messages. You must not use the Task ProduceAsync in this case, as the task will never complete (it will fail-fast, event ith ). You should not use a deliveryhandler which await a callback for every message sent.
