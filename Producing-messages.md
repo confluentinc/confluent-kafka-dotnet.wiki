@@ -17,6 +17,28 @@ Messages are sent in the same order as ProduceAsync are called. However, in case
 
 If order is critical in your use case, you will have to produce synchronously, which will reduce the throughput a lot (wait for each message to be delivered before producing the next one) You can configure some configuration to improve this, set `queue.buffering.max.ms` and `socket.blocking.max.ms` to 1.
 
+### Reduce latency
+By default, librdkafka will not send messages immediatly - it will wait some time to batch messages together and makes its best to improve bandwith / throughput
+
+If you need to send messages immediatly and don't want to batch, you can inspire yourself from the following conf:
+
+```csharp
+var config = new Dictionary<string, object>()
+{
+	["bootstrap.servers"] = bootstrapServers)
+	["retries", 0),
+	["client.id", clientId),
+	["batch.num.messages", 1),
+	["socket.blocking.max.ms", 1),
+	["socket.nagle.disable", true),
+	["queue.buffering.max.ms", 0),
+	["default.topic.config"] = new Dictionary<string, object>
+	{
+		["acks"] = 1
+	};
+};
+```
+
 ### Serialization
 Kafka use byte array for key and value. You can use serilizing producer to make the serialization easier to manage.
 
