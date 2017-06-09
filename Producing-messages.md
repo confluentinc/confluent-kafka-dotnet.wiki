@@ -25,13 +25,13 @@ If you need to send messages immediatly and don't want to batch, you can inspire
 ```csharp
 var config = new Dictionary<string, object>()
 {
-	["bootstrap.servers"] = bootstrapServers)
-	["retries", 0),
-	["client.id", clientId),
-	["batch.num.messages", 1),
-	["socket.blocking.max.ms", 1),
-	["socket.nagle.disable", true),
-	["queue.buffering.max.ms", 0),
+	["bootstrap.servers"] = bootstrapServers,
+	["retries"] = 0,
+	["client.id"] = clientId,
+	["batch.num.messages"] = 1,
+	["socket.blocking.max.ms"] = 1,
+	["socket.nagle.disable"] = true,
+	["queue.buffering.max.ms"] = 0,
 	["default.topic.config"] = new Dictionary<string, object>
 	{
 		["acks"] = 1
