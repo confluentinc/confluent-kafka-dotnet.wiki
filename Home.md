@@ -17,10 +17,10 @@ The worst case number of connections held open by librdkafka is: `cnt(bootstrap.
 
 It's more efficient to use less clients:
 
-- Each client maintains open connections to all brokers and internally creates 1+(# connections) threads. Non-voluntary context switches may start introducing significant overhead client-side for large numbers of clients.
+- Each client maintains open connections to all brokers and internally creates 1+(# connections) threads. Non-voluntary context switches may start introducing significant overhead client-side for large numbers of threads on a single machine.
 - Each broker connection has a small server side cost. As a rough indication of the magnitude of this, in a recent benchmark we saw end-to-end latencies reduced by about half as number of (producer) connections was varied from ~200 to ~25000 on a 12 broker cluster, all else equal.
-- There is a small fixed cost per broker request (client and server side) and using a single client allows librdkafka to combine all topics into a single request.
-- There is additional memory overhead in using separate clients.
+- There is a small fixed cost per broker request (client and server side) and using a single client allows multiple topics to be combined in broker requests.
+- There is additional client-side memory overhead in using separate clients.
 
 On the other hand, the API isn't set up for the subscription set being updated frequently. If you want to change the subscription set dynamically, you'll probably be better off with multiple consumers. 
 
