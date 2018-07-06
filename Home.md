@@ -1,5 +1,18 @@
 ## FAQ
 
+### Can I use the .NET Client to check if my Kafka cluster is down? 
+
+This question is not as straight forward as it sounds. What does 'cluster down' mean? Is that all brokers down? Or just the leaders for the partitions we care about? Does it include the replicas? If all brokers are down is this maybe just a configuration error on the client, or a temporary networking problem? 
+
+If we propagate broker state information via the client, should we then make partition leader information available, and maybe consumer coordinator information? Should we provide everything you need to re-implement the capability the client already provides? 
+
+We take the approach that as a user you shouldn't care. You configure the `message.timeout.ms` and `message.max.retries` settings and let the client take care of the rest. At the end of the day, it typically boils down to the question: what amount of time will I allow for a message to be sent before it is deemed outdated? 
+
+### How can I ensure delivery of messages in the order specified? 
+
+Configure `max.in.flight` to 1. 
+
+
 ### How many connections should we expect to see from the .NET client into the kafka brokers?
 ### What factors determine the connection count? (#brokers, #topics, #partitions, #client consumer instances, other?)
 
