@@ -25,18 +25,33 @@ It's more efficient to use less clients:
 On the other hand, the API isn't set up for the subscription set being updated frequently. If you want to change the subscription set dynamically, you'll probably be better off with multiple consumers. 
 
 
+### With Avro, is there a performance difference between the specific vs generic approach? What is preferred from the .NET client?
+
+Working with the specific classes is much simpler and you should prefer this where possible. Use GenericRecord in scenarios where you need to dynamically work with data of any type.
+
+I have not benchmarked this, but suspect the specific case to be a bit more efficient.
+
+
+### Where can I find a list of all the configuration properties?
+
+[Configuration parameters](https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md) 
+
+### What are some good resources for getting started with Kafka?
+
+If you're new to Apache Kafka, the [introduction](http://kafka.apache.org/documentation/#introduction) 
+and [design](http://kafka.apache.org/documentation/#design) sections of the Apache documentation are an excellent place to start. 
+
+The [Confluent blog](https://www.confluent.io/blog/) has a lot of good technical information - Jay Kreps's [guide to building a streaming platform](https://www.confluent.io/blog/stream-data-platform-1/) covers many of the core concepts again, but with a focus on Kafka's role at a company-wide scale. Also noteworthy are
+Ben Stopford's microservices [blog](https://www.confluent.io/blog/data-dichotomy-rethinking-the-way-we-treat-data-and-services/)[posts](https://www.confluent.io/blog/build-services-backbone-events/) for his unique take on the relationship between applications and data.
+
+### What is Confluent Platform? 
+
+Confluent Platform is a distribution of Apache Kafka. A good comparison of Apache Kafka, Confluent OSS and 
+Confluent Enterprise can be found [here](https://www.confluent.io/product/compare/).
+
+
 ---
 
-## Confluent's Client for Apache Kafka
-
-[Introduction to Apache Kafka / Confluent Platform](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Getting-Started-with-Kafka-and-Confluent-Platform)
-
 [Client Creation](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client-Creation)
-
-- [Configuration parameters](https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md) 
-
-[Producer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Producing-messages)
-
-[Consumer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Consuming-messages)
 
 [Presentations](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Presentations)
