@@ -1,7 +1,7 @@
-# FAQ
+## FAQ
 
-## How many connections should we expect to see from the .NET client into the kafka brokers?
-## What factors determine the connection count? (#brokers, #topics, #partitions, #client consumer instances, other?)
+### How many connections should we expect to see from the .NET client into the kafka brokers?
+### What factors determine the connection count? (#brokers, #topics, #partitions, #client consumer instances, other?)
 
 Refer to: https://github.com/edenhill/librdkafka/wiki/FAQ#number-of-broker-tcp-connections
 
@@ -9,11 +9,11 @@ The number of open connections is determined by the number of brokers. The clien
 
 The worst case number of connections held open by librdkafka is: `cnt(bootstrap.servers) + cnt(brokers in Metadata response)`. The minimum number of connections held open is `cnt(brokers in Metadata response)`. Currently, librdkafka holds connections open to all brokers whether or not they are needed. In the future, we plan to enhance librdkafka so that disused connections are not maintained.
 
-## What are the trade-offs regarding the number of .NET client consumer instances?
+### What are the trade-offs regarding the number of .NET client consumer instances?
 
-## Currently, we have N topics. We are creating a consumer instance in the application for each topic. Is that acceptable?
+### Currently, we have N topics. We are creating a consumer instance in the application for each topic. Is that acceptable?
 
-## Should we use a single consumer for all topics?
+### Should we use a single consumer for all topics?
 
 It's more efficient to use less clients:
 
@@ -24,6 +24,8 @@ It's more efficient to use less clients:
 
 On the other hand, the API isn't set up for the subscription set being updated frequently. If you want to change the subscription set dynamically, you'll probably be better off with multiple consumers. 
 
+
+---
 
 ## Confluent's Client for Apache Kafka
 
