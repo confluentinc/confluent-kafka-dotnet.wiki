@@ -1,5 +1,10 @@
 ## FAQ
 
+### I want to synchronously commit after each consumed messages. It's very slow. How do I make it fast?
+
+librdkafka uses the same broker connection both for commits and fetching messages, thus a commit may be backed up behind a long-poll blocking Fetch request. The long-poll behavior of fetch requests is configured with the `fetch.wait.max.ms` property that defaults to 100ms. You can decrease that value to decrease offset commit latency at the expense of a larger number of Fetch requests (depending on your traffic pattern).
+
+
 ### Can I use the .NET Client to check if my Kafka cluster is down? 
 
 This question is not as straight forward as it sounds. What does 'cluster down' mean? Is that all brokers down? Or just the leaders for the partitions we care about? Does it include the replicas? If all brokers are down is this maybe just a configuration error on the client, or a temporary networking problem? 
