@@ -49,9 +49,9 @@ There are two ways to use it:
 If you only need to create a Producer once in your process, use 1.
 If you need multiple Producer in your application, create a single Producer instance and use 2, see [here](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client-Creation) for more information.
 
-Only base serializer are provided for now (StringSerializer, IntSerializer...) Avro serializer will be provided in the future. You can create your own serializer eaisly by implementing `Confluent.Kafka.Serialization.ISerializer`
+Only base serializer are provided for now (StringSerializer, IntSerializer...) Avro serializer will be provided in the future. You can create your own serializer easily by implementing `Confluent.Kafka.Serialization.ISerializer`
 
-If you don't hav keys, you can use NullSerializer and provide null as key.
+If you don't have keys, you can use NullSerializer and provide null as key.
 
 ### Important notes
 - If librdkafka can't send the message or there was an error, ProduceAsync still work, but the Message received will have a non-null Error
