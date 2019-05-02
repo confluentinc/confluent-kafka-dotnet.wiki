@@ -1,6 +1,6 @@
 When producing message, you will send data to librdkafka.
 It will be enqueued on an internal queue, and send to kafka.
-You will then get a delivery report in form of a Message when Polling (polling is done automatically in a dedicated LonRunning Task by default)
+You will then get a delivery report in form of a Message when Polling (polling is done automatically in a dedicated LongRunning Task by default)
 
 There are two way to send data:
 
