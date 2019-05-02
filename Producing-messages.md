@@ -39,7 +39,7 @@ var config = new Dictionary<string, object>()
 ```
 
 ### Serialization
-Kafka use byte array for key and value. You can use serilizing producer to make the serialization easier to manage.
+Kafka uses byte arrays for key and value. You can use serializing producer to make the serialization easier to manage.
 
 There are two ways to use it:
 
