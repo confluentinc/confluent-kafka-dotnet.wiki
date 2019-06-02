@@ -55,7 +55,7 @@ If you don't have keys, you can use `NullSerializer` and provide `null` as key.
 
 ### Important notes
 - If librdkafka can't send the message or there was an error, ProduceAsync still work, but the Message received will have a non-null Error
-- If you active set delivery.report.only.error or call ProduceAsync with disableDeliveryCallback, librdkafka will not call callbacks on successfull produced messages. You must not use the Task ProduceAsync in this case, as the task will never complete (it will fail-fast, event ith ). You should not use a deliveryhandler which await a callback for every message sent.
+- If you active set delivery.report.only.error or call `ProduceAsync` with disableDeliveryCallback, librdkafka will not call callbacks on successfull produced messages. You must not use the `Task ProduceAsync` in this case, as the task will never complete (it will fail-fast, event ith). You should not use a deliveryhandler which await a callback for every message sent.
 - At current time, ProduceAsync may throw exception in some case (message too big for example). This may change in a future release (no throw but returns a message with Error instead)
 - When a message fail to be reported, there are two ways to be informed of this:
   - The ProduceAsync fail (fail-fast : the message wasn't even sent to the broker)
