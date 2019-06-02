@@ -8,6 +8,6 @@ You can create multiple clients if you want. If you do, they won't share any dat
 
 #### Should I create multiple consumer to distribute partitions?
 
-You won't gain throughput by creating multiple clients in a single process to dispatch process - you should rather subscribe to all your topics in one producer, and dispatch processing of message to worker tasks (TODO: examples and benchmark of those solutions). 
+You won't gain throughput by creating multiple clients in a single process to dispatch process - you should rather subscribe to all your topics in one consumer, and dispatch processing of message to worker tasks (TODO: examples and benchmark of those solutions). 
 
 You should consider deploying your application on multiple machines - this way, you are more reliable and bandwidth between your Kafka cluster and the worker machine won't be the bottleneck. This is the way to do with kafka to process data from multiple partitions.
