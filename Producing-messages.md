@@ -5,7 +5,7 @@ You will then get a delivery report in form of a Message when Polling (polling i
 There are two way to send data:
 
 - `void ProduceAsync(..., IDeliveryHandler handler)`
-Your data is send to librdkafka, and the delivery report will be transmit via handler.HandleDeliveryReport
+Your data is send to librdkafka, and the delivery report will be transmitted via handler.HandleDeliveryReport.
 You can reuse the same delivery handler for multiple message. You are ensured that HandleDeliveryReport are called in the same order order as messages are received by the broker - if order is important for you, this is the method to use.
 
 - `Task<Message> ProduceAsync(...)`
