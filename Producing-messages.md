@@ -51,7 +51,7 @@ If you need multiple Producer in your application, create a single Producer inst
 
 Only base serializer are provided for now (StringSerializer, IntSerializer...) Avro serializer will be provided in the future. You can create your own serializer easily by implementing `Confluent.Kafka.Serialization.ISerializer`
 
-If you don't have keys, you can use NullSerializer and provide null as key.
+If you don't have keys, you can use `NullSerializer` and provide `null` as key.
 
 ### Important notes
 - If librdkafka can't send the message or there was an error, ProduceAsync still work, but the Message received will have a non-null Error
