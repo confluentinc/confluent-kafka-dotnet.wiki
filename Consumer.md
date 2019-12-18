@@ -63,9 +63,3 @@ librdkafka uses the same broker connection both for commits and fetching message
 
 todo: is this information still current?
 
-
-#### What are the trade-offs regarding the number of .NET client consumer instances?
-
-All else equal, you should aim to fully utilize you kafka client instances (whether consumer or producer). The primary advantage is that this enables better batching, which is a huge performance win because there is a large per-protocol-request overhead.
-
-There is also overhead associated with each open connection to a broker, however this is negligible up to several thousand connections.
