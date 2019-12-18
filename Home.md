@@ -1,14 +1,19 @@
 
-### Tips on using the clients:
+### How to use the clients:
 * [Clients](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client) - general information relevant to all client types
   * [Producer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Producer)
   * [Consumer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Consumer)
   * [AdminClient](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/AdminClient)
 * [Serialization](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Serialization-(Avro,-Protobuf,-JSON))
 
-[Blogs and Presentations](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Presentations-&-Blogs)
 
+### Other Resources
 
+* [Blogs and Presentations](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Presentations-&-Blogs)
+* [Conflunet Docs](https://docs.confluent.io/current/clients/dotnet.html#dotnet-client)
+* [API Reference](https://docs.confluent.io/current/clients/confluent-kafka-dotnet/api/Confluent.Kafka.html)
+* [Examples](https://github.com/confluentinc/confluent-kafka-dotnet/tree/master/examples)
+* [Tests](https://github.com/confluentinc/confluent-kafka-dotnet/tree/master/test) - there are tests for most things, so if all else fails you can look here for example usage.
 
 ### What are some good resources for getting started with Kafka?
 
