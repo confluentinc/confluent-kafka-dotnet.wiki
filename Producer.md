@@ -1,6 +1,6 @@
 ### Errors
 
-The most important error checking you should be doing is checking the result of each produce call. In the case of `ProduceAsync`, any error will be exposed in the form of a `KafkaException` if you `await` the call, else it will show up in the `Task`s `Exception` property (with the `IsFaulted` property set to `true`). In the case of `Produce`, errors are exposed via the `Error` property on the `DeliveryReport` instance returned in the callback.
+Most importantly, you should be checking the result of each produce call. In the case of `ProduceAsync`, any error will be exposed in the form of a `KafkaException` if you `await` the call, else it will show up in the `Task`s `Exception` property (with the `IsFaulted` property set to `true`). In the case of `Produce`, errors are exposed via the `Error` property on the `DeliveryReport` instance returned in the callback.
 
 Note: when transactions become available in v1.4, you will typically be able to rely on the result of the transaction, commit - won't need to consider the produce delivery reports for errors if you are using transactions.
 
