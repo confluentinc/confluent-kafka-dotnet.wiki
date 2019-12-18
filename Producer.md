@@ -1,6 +1,6 @@
 ### Optimal LingerMs Setting
 
-A commonly used configuration property on the producer is `LingerMs` - the minimum time between batches of messages being sent to the cluster. Larger values allow for more batching, which increases throughput. Smaller values may reduce latency. The tradeoff is complicated somewhat as throughput increases though because a smaller LingerMs will result in more broker requests, putting greater load on the server, which in turn may reduce throughput.
+A commonly adjusted configuration property on the producer is `LingerMs` - the minimum time between batches of messages being sent to the cluster. Larger values allow for more batching, which increases throughput. Smaller values may reduce latency. The tradeoff is complicated somewhat as throughput increases though because a smaller LingerMs will result in more broker requests, putting greater load on the server, which in turn may reduce throughput.
 
 A good general purpose setting is 5 (the default is 0.5).
 
