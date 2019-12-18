@@ -8,6 +8,12 @@ https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md
 
 If you are in doubt, don't changes values away from the defaults - there is a lot of potential to cause unintended consequences. The choice of some of the default values is arguably not quite optimal (and they remain as they are for compatibility reasons), but on the whole they are good, and you won't go far wrong sticking to them.
 
+### Thread Safety
+
+The clients are thread safe, except the log callback may be called from any number of internal threads, so you should protect functionality in that with a `lock` if no threadsafe.
+
+Also, you must not call any client methods after calling a client's `Dispose` method. This sometimes catches people out in multi-threaded setups.
+
 ### Can I use the .NET Client to check if my Kafka cluster is down? 
 
 This question is not as straight forward as it sounds. What does 'cluster down' mean? Is that all brokers down? Or just the leaders for the partitions we care about? Does it include the replicas? If all brokers are down is this maybe just a configuration error on the client, or a temporary networking problem? 
