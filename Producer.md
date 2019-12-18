@@ -1,3 +1,9 @@
+
+### How can I ensure delivery of messages in the order specified? 
+
+Configure `max.in.flight` to 1. 
+
+
 When producing message, you will send data to librdkafka.
 It will be enqueued on an internal queue, and send to kafka.
 You will then get a delivery report in form of a Message when Polling (polling is done automatically in a dedicated LongRunning Task by default)
