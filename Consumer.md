@@ -1,6 +1,3 @@
-
-This page provides information specific to the `Consumer` class. Refer also to the [general client wiki page](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/General-Client-Information) which covers information relevant to all client types.
-
 ### Basics
 
 Kafka is quite different from traditional messaging systems such as RabbitMQ!
@@ -11,11 +8,6 @@ If you're new to Kafka, check out the following resources for more information a
 * https://www.confluent.io/blog/apache-kafka-data-access-semantics-consumers-and-membership/
 * https://docs.confluent.io/current/clients/consumer.html
 
-### Configuration
-
-https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md
-
-If you are in doubt, don't changes values away from the defaults - there is a lot of potential to cause unintended consequences. The choice of some of the default values is arguably not quite optimal (and they remain as they are for compatibility reasons), but on the whole they are good, and you won't go far wrong sticking to them.
 
 ### Consumer Groups
 
