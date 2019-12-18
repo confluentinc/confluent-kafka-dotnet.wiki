@@ -6,7 +6,7 @@
   * [AdminClient](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/AdminClient)
 * [Serialization](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Serialization-(Avro,-Protobuf,-JSON))
 
-[Blogs and Presentations](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Presentations)
+[Blogs and Presentations](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Presentations-&-Blogs)
 
 
 
