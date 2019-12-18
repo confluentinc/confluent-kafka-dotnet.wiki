@@ -39,3 +39,7 @@ It's more efficient to fully utilize you kafka client instances (whether consume
 - All operation on clients are thread safe (with some small exceptions documented in the API).
 
 You can create multiple clients if you want. If you do, they won't share any data between them.
+
+### Mono Support
+
+Mono is not currently supported. It should be a fairly small amount of work to make it work, we just haven't done it yet.
