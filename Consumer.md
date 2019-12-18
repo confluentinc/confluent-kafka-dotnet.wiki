@@ -11,9 +11,9 @@ If you're new to Kafka, check out the following resources for more information a
 
 #### Key Points
 
-* Consumers work in groups. At any given time, one and only one consumer in a group will be assigned to read from each partition of a subscribed to topic.
+* Consumer typically work as part of a group. At any given time, one and only one consumer in a group will be assigned to read from each partition of a subscribed to topic. You use the `Subscribe` method to join a group.
 
-* You aren't required to use consumer groups. You can directly assign to specific partitions using the `Assign` method.
+* You aren't required to use consumer groups. You can directly assign to specific partitions using the `Assign` method (and never call the `Subscribe` method).
 
 * A group-rebalance is a stop-the-world event. 
 
