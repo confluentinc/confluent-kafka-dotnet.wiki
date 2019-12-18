@@ -1,3 +1,7 @@
+### Version 0.11.x vs 1.x
+
+The .NET API was [completely revamped](https://www.confluent.io/blog/designing-the-net-api-for-apache-kafka/) with the release of version 1.0. The 1.x branch is now well ahead of 0.11.x in terms of reliability enhancements and bug fixes. It's also well ahead in terms of features. If you are still on the 0.11.x API we highly recommend upgrading. If you are using a version < 0.11.6, we highly recommend upgrading to at least 0.11.6 (which is API compatible).
+
 ### Configuration
 
 https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md
