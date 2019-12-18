@@ -28,24 +28,16 @@ The worst case number of connections held open by librdkafka is: `cnt(bootstrap.
 
 ### What are the trade-offs regarding the number of .NET client consumer instances?
 
-All else equal, you should aim to fully utilize you kafka client instances (whether consumer or producer). The primary advantage is that this enables better batching, which is a huge performance win because there is a large per-protocol-request overhead.
+It's more efficient to fully utilize you kafka client instances (whether consumer or producer):
 
-There is also overhead associated with each open connection to a broker, however this is negligible up to several thousand connections.
+- Each client will maintain a connection with all the brokers in the cluster. This isn't an important factor though until you get to several thousands of open connections.
+- If you create multiple clients, data won't be batched as efficiently as if you had just one. The primary benefit here is that there is a fairly high per-protocol request overhead. A reduction in the number of protocol requests accounts for the largest performance wins due to utilizing clients as fully as possible
+- All operation on clients are thread safe (with some small exceptions documented in the API).
+
+You can create multiple clients if you want. If you do, they won't share any data between them.
 
 ### Where can I find a list of all the configuration properties?
 
 [Configuration parameters](https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md) 
 
 You should generally avoid creating multiple Consumer or Producer instances in your process if possible:
-
-- Each client will maintain a connection with all the brokers in the cluster.
-- If you create multiple clients, data won't be batched as efficiently as if you had just one.
-- All operation on client are thread safe (with some small exceptions documented in the API).
-
-You can create multiple clients if you want. If you do, they won't share any data between them.
-
-#### Should I create multiple consumer to distribute partitions?
-
-You won't gain throughput by creating multiple clients in a single process to dispatch process - you should rather subscribe to all your topics in one consumer, and dispatch processing of message to worker tasks (TODO: examples and benchmark of those solutions). 
-
-You should consider deploying your application on multiple machines - this way, you are more reliable and bandwidth between your Kafka cluster and the worker machine won't be the bottleneck. This is the way to do with kafka to process data from multiple partitions.
