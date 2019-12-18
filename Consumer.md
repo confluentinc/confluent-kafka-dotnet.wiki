@@ -17,7 +17,7 @@ If you're new to Kafka, check out the following resources for more information a
 
 * A group-rebalance is a stop-the-world event. 
 
-* You must specify a GroupId in your configuration. You must do this even if you don't utilize any group functionality.
+* You must specify a `GroupId` in your configuration. You must do this even if you don't utilize any group functionality.
 
 
 ### High Level Architecture 
