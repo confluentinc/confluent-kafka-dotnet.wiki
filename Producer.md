@@ -12,15 +12,14 @@ If your throughput is very low, and you really care about latency, you should pr
 
 Set `EnableIdempotence` to `true`. This has very little overhead - there's not much downside to having this on by default
 
-Before the idempotent producer was available, you could achieve this by setting `max.in.flight` to 1 (at the expense of reduced throughput). Messages are sent in the same order as produced. However, when idempotence is not enabled, in case of failure (temporary network failure for example), Confluent.Kafka will try to resend the data, which can cause reordering (note that this is not happening frequently, only in case of failure).
+Before the idempotent producer was available, you could achieve this by setting `MaxInFlight` to 1 (at the expense of reduced throughput). Messages are sent in the same order as produced. However, when idempotence is not enabled, in case of failure (temporary network failure for example), Confluent.Kafka will try to resend the data (if the `Retries` config property is set to > 0, the default is 2), which can cause reordering (note that this will not happen frequently, only in case of failure).
 
-### Important notes
+### Errors
 
-**out of date - revise with something similar**
+The important thing to check for to ensure messages are successfully delivered to Kafka is the result of each produce call. In the case of `ProduceAsync`, this errors will occur in the form of a `KafkaException` if you `await` the call, or will show up in the `Task`s `Exception` property if not. In the case of `Produce`, errors are exposed via the property `Error` on the `DeliveryReport` instance returned in the callback.
 
-- If librdkafka can't send the message or there was an error, ProduceAsync still work, but the Message received will have a non-null Error
-- If you active set delivery.report.only.error or call `ProduceAsync` with disableDeliveryCallback, librdkafka will not call callbacks on successfull produced messages. You must not use the `Task ProduceAsync` in this case, as the task will never complete (it will fail-fast, event ith). You should not use a deliveryhandler which await a callback for every message sent.
-- At current time, ProduceAsync may throw exception in some case (message too big for example). This may change in a future release (no throw but returns a message with Error instead)
-- When a message fail to be reported, there are two ways to be informed of this:
-  - The ProduceAsync fail (fail-fast : the message wasn't even sent to the broker)
-  - The `Message` passed to `IDeliveryHandler `has a `Message.Error` different from `Error.NoError`
+Note: when transactions become available in v1.4, you will typically be able to rely on the result of the transaction, commit - won't need to consider the produce delivery reports for errors if you are using transactions.
+
+Events sent to the error event handler and log event handler are typically informational in nature - you can typically ignore them. In very rare cases, events on the error handler may be marked as fatal (`IsFatal` set to `true`). This can occur if idempotence or transaction semantics cannot be satisfied due to an unlikely scenario on the server (e.g. unexpected log truncation), or bug in the system.
+
+The word 'error', and even 'fatal' are used a fair bit in the logs in benign situations. Don't be easily alarmed by this - if the producer is still operating, these are likely nothing to worry about.
