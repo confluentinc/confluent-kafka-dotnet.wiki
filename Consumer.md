@@ -63,3 +63,8 @@ librdkafka uses the same broker connection both for commits and fetching message
 
 todo: is this information still current?
 
+### `MaxPollIntervalMs`, `SessionTimeoutMs` and `HeartbeatIntervalMs`
+
+The consumer automatically sends 'heartbeat' messages to the group controller every `HeartbeatIntervalMs` in a background thread. If the controller does not receive a heartbeat message within `SessionTimeoutMs` it assumes the `Consumer` has died, and kicks it out of the consumer group. If the consumer has not in fact died, it will automatically ask to rejoin the group when connectivity is re-established.
+
+`MaxPollIntervalMs` protects against the situation where the application processing logic may have become unresponsive, but the consumer's background thread is still diligently sending heartbeats to the group coordinator, so the consumer remains in the group. You must call `Consume` with a period not greater than `MaxPollIntervalMs` otherwise or the consumer will be kicked out of the group.
