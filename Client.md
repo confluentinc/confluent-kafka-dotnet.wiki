@@ -1,3 +1,8 @@
+### Configuration
+
+https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md
+
+If you are in doubt, don't changes values away from the defaults - there is a lot of potential to cause unintended consequences. The choice of some of the default values is arguably not quite optimal (and they remain as they are for compatibility reasons), but on the whole they are good, and you won't go far wrong sticking to them.
 
 ### Can I use the .NET Client to check if my Kafka cluster is down? 
 
