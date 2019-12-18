@@ -4,54 +4,17 @@ A commonly adjusted configuration property on the producer is `LingerMs` - the m
 
 A good general purpose setting is 5 (the default is 0.5).
 
+### Disabling Nagle
+
+If your throughput is very low, and you really care about latency, you should probably set `SocketNagleDisable` to `true`.
+
 ### How can I ensure delivery of messages in the order specified? 
 
 Set `EnableIdempotence` to `true`. This has very little overhead - there's not much downside to having this on by default
 
 Before the idempotent producer was available, you could achieve this by setting `max.in.flight` to 1 (at the expense of reduced throughput).
 
-### Ordering
-
-Messages are sent in the same order as ProduceAsync are called. However, in case of failure (temporary network failure for example), Confluent.Kafka will try to resend the data, which can cause reordering (note that this is not happening frequently, only in case of failure)
-
-If order is critical in your use case, you will have to produce synchronously, which will reduce the throughput a lot (wait for each message to be delivered before producing the next one) You can configure some configuration to improve this, set `queue.buffering.max.ms` and `socket.blocking.max.ms` to 1.
-
-### Reduce latency
-By default, librdkafka will not send messages immediatly - it will wait some time to batch messages together and makes its best to improve bandwith / throughput
-
-If you need to send messages immediatly and don't want to batch, you can inspire yourself from the following conf:
-
-```csharp
-var config = new Dictionary<string, object>()
-{
-	["bootstrap.servers"] = bootstrapServers,
-	["retries"] = 0,
-	["client.id"] = clientId,
-	["batch.num.messages"] = 1,
-	["socket.blocking.max.ms"] = 1,
-	["socket.nagle.disable"] = true,
-	["queue.buffering.max.ms"] = 0,
-	["default.topic.config"] = new Dictionary<string, object>
-	{
-		["acks"] = 1
-	};
-};
-```
-
-### Serialization
-Kafka uses byte arrays for key and value. You can use serializing producer to make the serialization easier to manage.
-
-There are two ways to use it:
-
-1) Create a `Producer<TKey, TValue>(config, keySerializer, valueSerializer)`, which will create a new client instance
-2) Call `GetSerializingProducer<TKey, Value>(keySerializer, valueSerializer)` on an existing standard `Producer`, which will use the existing producer as a proxy.
-
-If you only need to create a Producer once in your process, use 1.
-If you need multiple Producer in your application, create a single Producer instance and use 2, see [here](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client-Creation) for more information.
-
-Only base serializer are provided for now (StringSerializer, IntSerializer...) Avro serializer will be provided in the future. You can create your own serializer easily by implementing `Confluent.Kafka.Serialization.ISerializer`
-
-If you don't have keys, you can use `NullSerializer` and provide `null` as key.
+Messages are sent in the same order as ProduceAsync are called. However, in case of failure (temporary network failure for example), Confluent.Kafka will try to resend the data, which can cause reordering (note that this is not happening frequently, only in case of failure).
 
 ### Important notes
 - If librdkafka can't send the message or there was an error, ProduceAsync still work, but the Message received will have a non-null Error
