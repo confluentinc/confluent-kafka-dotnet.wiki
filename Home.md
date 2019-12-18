@@ -1,6 +1,6 @@
 
 ### Tips on using the clients:
-* [Client](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client)
+* [Client](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client) (general information relevant to all client types)
   * [Producer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Producer)
   * [Consumer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Consumer)
   * [AdminClient](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/AdminClient)
