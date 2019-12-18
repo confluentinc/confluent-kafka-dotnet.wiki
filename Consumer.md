@@ -1,5 +1,5 @@
 
-This page provides information specific to the `Consumer` class. Refer also to the general client wiki page which covers information relevant to all client types: https://github.com/confluentinc/confluent-kafka-dotnet/wiki/General-Client-Information
+This page provides information specific to the `Consumer` class. Refer also to the [general client wiki page](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/General-Client-Information) which covers information relevant to all client types.
 
 ### Basics
 
