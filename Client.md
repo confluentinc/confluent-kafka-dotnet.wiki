@@ -7,14 +7,13 @@ If we propagate broker state information via the client, should we then make par
 
 We take the approach that as a user you shouldn't care. You configure the `message.timeout.ms` and `message.max.retries` settings and let the client take care of the rest. At the end of the day, it typically boils down to the question: what amount of time will I allow for a message to be sent before it is deemed outdated? 
 
-### But I really want to know if there are connection problems on startup
+### But I want to know if there are connection problems on application startup
 
 Yep, this is a valid ask - you may commonly want to take different action on application startup than if the cluster becomes unavailable later. For example, it's common for mis-configurations to occur, and you might want to detect that happening.
 
 At the moment this is a bit awkward to test for. You'll need to listen on the error handler for all-brokers down error and have logic to determine how soon this occurred after application startup.
 
-### How many connections should we expect to see from the .NET client into the kafka brokers?
-### What factors determine the connection count? (#brokers, #topics, #partitions, #client consumer instances, other?)
+### How many connections should we expect to see from the .NET client into the kafka brokers? What factors determine the connection count? (#brokers, #topics, #partitions, #client consumer instances, other?)
 
 Refer to: https://github.com/edenhill/librdkafka/wiki/FAQ#number-of-broker-tcp-connections
 
