@@ -31,7 +31,7 @@ Although your application consumes messages one by one, messages are pulled by t
 
 ### Errors
 
-There are two types of error in Kafka - retryable and non-retryable. Generally, the client will automatically recover from any re-tryable error without the application developer needing to do anything.
+There are two types of error in Kafka - retryable and non-retryable. Generally, the client will automatically recover from any re-tryable error without the application developer needing to do anything or even being informed.
 
 Generally errors exposed via the error callback or in the log represent re-tryable errors and are for informational purposes only. 
 
