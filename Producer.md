@@ -1,3 +1,15 @@
+### Avoid Producing synchronously if at all possible
+
+You should be aware that producing synchronously will reduce maximum throughput dramatically. For example, you might achieve a rate of about 500,000 msg/s if you don't wait on the result of each produce call before sending the next. If you do, you'll get at best ~300 msg/s.
+
+This means you should typically not `await` your `ProduceAsync` calls, the exception being if you are in a highly concurrent scenario (such as a web request handler). In this case, although an individual call my be slow, it will not impact other calls happening simultaneously.
+
+### `ProduceAsync` vs `Produce`
+
+The two methods are equivalent, but tailored to different usage patterns. The `Produce` method is more efficient, and you should care about that if your throughput is very high (>~ 20k msgs/s), else the difference will be negligible compared to whatever else you application is doing.
+
+Another difference is that tasks returned by `ProduceAsync` complete on thread pool threads, so ordering is not guaranteed. By comparison, delivery report callbacks passed to `Produce` are all called on the same thread, so the ordering will exactly match the order they are known to be completed by the client.
+
 ### Errors
 
 Most importantly, you should be checking the result of each produce call. In the case of `ProduceAsync`, any error will be exposed in the form of a `KafkaException` if you `await` the call, else it will show up in the `Task`s `Exception` property (with the `IsFaulted` property set to `true`). In the case of `Produce`, errors are exposed via the `Error` property on the `DeliveryReport` instance returned in the callback.
