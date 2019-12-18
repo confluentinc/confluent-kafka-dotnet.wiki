@@ -1,1 +1,0 @@
-[South Bay.NET: Stream Processing with Apache Kafka and .NET](https://www.slideshare.net/ConfluentInc/stream-processing-with-apache-kafka-and-net)
