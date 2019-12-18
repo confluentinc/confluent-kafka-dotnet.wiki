@@ -1,23 +1,17 @@
+### Optimal LingerMs Setting
+
+A commonly used configuration property on the producer is `LingerMs` - the minimum time between batches of messages being sent to the cluster. Larger values allow for more batching, which increases throughput. Smaller values may reduce latency. The tradeoff is complicated somewhat as throughput increases though because a smaller LingerMs will result in more broker requests, putting greater load on the server, which in turn may reduce throughput.
+
+A good general purpose setting is 5 (the default is 0.5).
 
 ### How can I ensure delivery of messages in the order specified? 
 
-Configure `max.in.flight` to 1. 
+Set `EnableIdempotence` to `true`. This has very little overhead - there's not much downside to having this on by default
 
-
-When producing message, you will send data to librdkafka.
-It will be enqueued on an internal queue, and send to kafka.
-You will then get a delivery report in form of a Message when Polling (polling is done automatically in a dedicated LongRunning Task by default)
-
-There are two way to send data:
-
-- `void ProduceAsync(..., IDeliveryHandler handler)`
-Your data is send to librdkafka, and the delivery report will be transmitted via handler.HandleDeliveryReport.
-You can reuse the same delivery handler for multiple message. You are ensured that HandleDeliveryReport are called in the same order as messages are received by the broker - if order is important for you, this is the method to use.
-
-- `Task<Message> ProduceAsync(...)`
-This will create a TaskCompletionSource linked to the message sent. The task will be completed when librdkafka return the callbacks. You can await this task.
+Before the idempotent producer was available, you could achieve this by setting `max.in.flight` to 1 (at the expense of reduced throughput).
 
 ### Ordering
+
 Messages are sent in the same order as ProduceAsync are called. However, in case of failure (temporary network failure for example), Confluent.Kafka will try to resend the data, which can cause reordering (note that this is not happening frequently, only in case of failure)
 
 If order is critical in your use case, you will have to produce synchronously, which will reduce the throughput a lot (wait for each message to be delivered before producing the next one) You can configure some configuration to improve this, set `queue.buffering.max.ms` and `socket.blocking.max.ms` to 1.
