@@ -4,9 +4,9 @@ Kafka is quite different from traditional messaging systems such as RabbitMQ!
 
 If you're new to Kafka, check out the following resources for more information about how consumption works in Kafka:
 
-* https://www.confluent.io/blog/tutorial-getting-started-with-the-new-apache-kafka-0-9-consumer-client/
-* https://www.confluent.io/blog/apache-kafka-data-access-semantics-consumers-and-membership/
-* https://docs.confluent.io/current/clients/consumer.html
+* [The original blog post for the modern Java consumer](https://www.confluent.io/blog/tutorial-getting-started-with-the-new-apache-kafka-0-9-consumer-client/) - the .net consumer works similarly (though not exactly).
+* [A more recent blog post covering the consumer in detail](https://www.confluent.io/blog/apache-kafka-data-access-semantics-consumers-and-membership/)
+* [Confluent docs](https://docs.confluent.io/current/clients/consumer.html)
 
 
 #### Key Points
