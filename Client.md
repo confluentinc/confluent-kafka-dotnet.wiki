@@ -36,7 +36,7 @@ The number of open connections is determined by the number of brokers. The clien
 
 The worst case number of connections held open by librdkafka is: `cnt(bootstrap.servers) + cnt(brokers in Metadata response)`. The minimum number of connections held open is `cnt(brokers in Metadata response)`. Currently, librdkafka holds connections open to all brokers whether or not they are needed. In the future, we plan to enhance librdkafka so that disused connections are not maintained.
 
-### What are the trade-offs regarding the number of .NET client consumer instances?
+### What are the trade-offs regarding the number of .NET client instances?
 
 It's more efficient to fully utilize you kafka client instances (whether consumer or producer):
 
