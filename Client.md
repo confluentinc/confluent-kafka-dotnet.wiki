@@ -35,9 +35,3 @@ It's more efficient to fully utilize you kafka client instances (whether consume
 - All operation on clients are thread safe (with some small exceptions documented in the API).
 
 You can create multiple clients if you want. If you do, they won't share any data between them.
-
-### Where can I find a list of all the configuration properties?
-
-[Configuration parameters](https://github.com/edenhill/librdkafka/blob/master/CONFIGURATION.md) 
-
-You should generally avoid creating multiple Consumer or Producer instances in your process if possible:
