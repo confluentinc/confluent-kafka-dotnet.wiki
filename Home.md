@@ -1,7 +1,9 @@
 
-[Producer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Producer)
-[Consumer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Consumer)
-[AdminClient](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/AdminClient)
+Tips on using the clients:
+* [General Info](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client)
+* [Producer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Producer)
+* [Consumer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Consumer)
+* [AdminClient](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/AdminClient)
 
 [Presentations](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Presentations)
 
