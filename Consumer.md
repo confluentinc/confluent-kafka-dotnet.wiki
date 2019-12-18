@@ -9,7 +9,7 @@ If you're new to Kafka, check out the following resources for more information a
 * https://docs.confluent.io/current/clients/consumer.html
 
 
-### Consumer Groups
+#### Key Points
 
 * Consumers work in groups. At any given time, one and only one consumer in a group will be assigned to read from each partition of a subscribed to topic.
 
