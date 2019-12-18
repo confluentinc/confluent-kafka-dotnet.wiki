@@ -6,7 +6,7 @@ This means you should typically not `await` your `ProduceAsync` calls, the excep
 
 ### `ProduceAsync` vs `Produce`
 
-The two methods are equivalent, but tailored to different usage patterns. The `Produce` method is more efficient, and you should care about that if your throughput is very high (>~ 20k msgs/s), else the difference will be negligible compared to whatever else you application is doing.
+The two methods are equivalent, but tailored to different usage patterns. The `Produce` method is more efficient, and you should care about that if your throughput is high (>~ 20k msgs/s), else the difference will be negligible compared to whatever else you application is doing.
 
 Another difference is that tasks returned by `ProduceAsync` complete on thread pool threads, so ordering is not guaranteed. By comparison, delivery report callbacks passed to `Produce` are all called on the same thread, so the ordering will exactly match the order they are known to be completed by the client.
 
