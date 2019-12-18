@@ -1,5 +1,5 @@
 
-Tips on using the clients:
+## Tips on using the clients:
 * [General Info](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client)
 * [Producer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Producer)
 * [Consumer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Consumer)
@@ -8,6 +8,7 @@ Tips on using the clients:
 [Presentations](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Presentations)
 
 
+## General
 
 ### What are some good resources for getting started with Kafka?
 
