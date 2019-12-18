@@ -36,3 +36,7 @@ Set `EnableIdempotence` to `true`. This has very little overhead - there's not m
 
 Before the idempotent producer was available, you could achieve this by setting `MaxInFlight` to 1 (at the expense of reduced throughput). Messages are sent in the same order as produced. However, when idempotence is not enabled, in case of failure (temporary network failure for example), Confluent.Kafka will try to resend the data (if the `Retries` config property is set to > 0, the default is 2), which can cause reordering (note that this will not happen frequently, only in case of failure).
 
+### Custom Partitioners
+
+Custom partitioners are not available in the .NET Client yet. You can get around this simply by producing to specific partitions in your produce call (i.e. partition outside the framework of the client).
+
