@@ -67,7 +67,7 @@ todo: is this information still current?
 
 ### **At-most once**, **at-least once** and **exactly once** semantics
 
-It's possible to write your consume loop such that your application is guaranteed to process each message at-most once, or at-least once. It's also possible to write code that provides neither guarantee - which is what you get by default! - you probably want to change this. For more information, refer to the [Confluent docs](https://docs.confluent.io/current/clients/dotnet.html#auto-offset-commit)].
+It's possible to write your consume loop such that your application is guaranteed to process each message at-most once, or at-least once. It's also possible to write code that provides neither guarantee - which is what you get by default! you probably want to change this. For more information, refer to the [Confluent docs](https://docs.confluent.io/current/clients/dotnet.html#auto-offset-commit).
 
 When v1.4 is released, you'll also be able to write stream processing applications (kafka -> kafka) with exactly-once semantics.
 
