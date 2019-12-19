@@ -19,6 +19,10 @@ If you're new to Kafka, check out the following resources for more information a
 
 * It's fine to call `Consume()` with a timeout of 0 and this is a non blocking operation - you'll get a message if one is available, `null` if not.
 
+* The `AutoOffsetReset` property dictates the behavior when a committed offset is not available for a partition or is invalid. If you're not seeing messages in Kafka, try setting this to `AutoOffsetReset.Earliest` and see if that helps (common misunderstanding!).
+
+* The default settings result in offsets being committed automatically, and guarantee neither at-least once or at-most once semantics! You probably want to change this. [more information](https://docs.confluent.io/current/clients/dotnet.html#auto-offset-commit)
+
 ### High Level Architecture 
 
 The Consumer API sits at a much high level of abstraction than the Kafka protocol, which is used to communicate with the cluster.
