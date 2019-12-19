@@ -15,13 +15,12 @@ If you're new to Kafka, check out the following resources for more information a
 
 * You aren't required to use consumer groups. You can directly assign to specific partitions using the `Assign` method (and never call the `Subscribe` method).
 
-* You must specify a `GroupId` in your configuration. You must do this even if you don't utilize any group functionality.
+* You must specify a `GroupId` in your configuration. You must do this even if you don't utilize any group functionality. We will fix this at some point.
 
 * It's fine to call `Consume()` with a timeout of 0 and this is a non blocking operation - you'll get a message if one is available, `null` if not.
 
 * The `AutoOffsetReset` property dictates the behavior when a committed offset is not available for a partition or is invalid. If your consumer is not getting messages, try setting this to `AutoOffsetReset.Earliest` and see if that helps (common misunderstanding!).
 
-* The default settings result in offsets being committed automatically, and guarantee neither at-least once or at-most once semantics! You probably want to change this. [more information](https://docs.confluent.io/current/clients/dotnet.html#auto-offset-commit)
 
 ### High Level Architecture 
 
@@ -65,6 +64,25 @@ TLDR: you should probably be using `StoreOffsets`, set `EnableAutoOffsetStore` t
 librdkafka uses the same broker connection both for commits and fetching messages, thus a commit may be backed up behind a long-poll blocking Fetch request. The long-poll behavior of fetch requests is configured with the `fetch.wait.max.ms` property that defaults to 100ms. You can decrease that value to decrease offset commit latency at the expense of a larger number of Fetch requests (depending on your traffic pattern). Also see https://github.com/edenhill/librdkafka/issues/1787
 
 todo: is this information still current?
+
+### **At-most Once**, **at-least once** and **exactly once** semantics
+
+It's possible to write your consume loop such that your application is guaranteed to process each message at-most once, or at-least once. It's also possible to write code that provides neither guarantee - which is what you get by default! - you probably want to change this. For more information, refer to the [Confluent docs](https://docs.confluent.io/current/clients/dotnet.html#auto-offset-commit)].
+
+When v1.4 is released, you'll also be able to write stream processing applications (kafka -> kafka) with exactly-once semantics.
+
+#### Commit behavior with default configuration
+
+By default, `EnableAutoCommit`  and `EnableAutoOffsetStore` are both set to true.
+
+With auto commit enabled, the consumer automatically commits offsets to Kafka periodically in a background thread if they have been marked as ready to store. With auto store offset enabled, offsets are marked ready to store immediately prior to a message being delivered to the application via `Consume`.
+
+With this setup:
+
+1. your application may fail to process a message if it crashes between when the `Consume` method stores the message offset as ready for commit, and when your application has finished processing the message. This will occur if additionally before the application crashes, a commit protocol request is successfully sent to the cluster by the consumer in the background.
+
+2. your application may process messages more than once. This may occur because offsets are only committed periodically to the cluster - it's possible for your application to process a number of messages and crash before the corresponding background auto commit occurs.
+
 
 ### `MaxPollIntervalMs`, `SessionTimeoutMs` and `HeartbeatIntervalMs`
 
