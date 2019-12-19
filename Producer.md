@@ -30,6 +30,15 @@ A good general purpose setting is 5 (the default is 0.5).
 
 If your throughput is very low, and you really care about latency, you should probably set `SocketNagleDisable` to `true`.
 
+
+### Acks
+
+The default value for the `Acks` configuration property is `All` (prior to v1.0, the default was 1). This means that if a delivery report returns without error, the message has been replicated to all replicas in the in-sync replica set.
+
+If you have `EnableIdempotence` set to true, `Acks` must be all.
+
+You should generally prefer having acks set to all. There's no real benefit to setting it lower. Note that this won't improve end-to-end latency because messages must be replicated to all in-sync replicas before they are available for consumption - you will just get to know whether the message has been successfully written to the leader replica a little earlier.
+
 ### How can I ensure delivery of messages in the order specified? 
 
 Set `EnableIdempotence` to `true`. This has very little overhead - there's not much downside to having this on by default
