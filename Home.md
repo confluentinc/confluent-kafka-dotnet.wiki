@@ -12,6 +12,7 @@
 * [Blogs and Presentations](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Presentations-&-Blogs)
 * [Conflunet Docs](https://docs.confluent.io/current/clients/dotnet.html#dotnet-client)
 * [API Reference](https://docs.confluent.io/current/clients/confluent-kafka-dotnet/api/Confluent.Kafka.html)
+* [README.md](https://github.com/confluentinc/confluent-kafka-dotnet)
 * [Examples](https://github.com/confluentinc/confluent-kafka-dotnet/tree/master/examples)
 * [Tests](https://github.com/confluentinc/confluent-kafka-dotnet/tree/master/test) - there are tests for most things, so if all else fails you can look here for example usage.
 
