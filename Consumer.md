@@ -69,9 +69,9 @@ The consumer automatically sends 'heartbeat' messages to the group controller ev
 
 `MaxPollIntervalMs` protects against the situation where the application processing logic may have become unresponsive, but the consumer's background thread is still diligently sending heartbeats to the group coordinator, so the consumer remains in the group. You must call `Consume` with a period not greater than `MaxPollIntervalMs` otherwise or the consumer will be kicked out of the group.
 
-### `ConsumeAsync`, `CommitAsync`
+### Why is there no `ConsumeAsync`, `CommitAsync`
 
-We haven't implemented these yet. We want to, because they allow you to write more idiomatic C# code.
+We haven't implemented these yet (and we want to take the time to do so properly). We do want to add them because they allow you to write more idiomatic C# code.
 
 If you are trying to set up a `HostedService`, instead consider setting up a dedicated background thread (tied to app lifetime) and do a standard sync consume loop in that. this is completely fine - just not idiomatic C# (everything is async these days). this approach will actually be measurably more performant than an async approach because that comes with a fair bit of overhead (compared to the # msgs / s you can get out of the kafka consumer!)
 
