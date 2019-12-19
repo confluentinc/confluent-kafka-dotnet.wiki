@@ -9,16 +9,15 @@ If you're new to Kafka, check out the following resources for more information a
 * [Confluent docs](https://docs.confluent.io/current/clients/consumer.html)
 
 
-#### Key Points
+#### Misc Points
 
 * Consumer typically work as part of a group. At any given time, one and only one consumer in a group will be assigned to read from each partition of a subscribed to topic (if the group is not rebalancing). You use the `Subscribe` method to join a group.
 
 * You aren't required to use consumer groups. You can directly assign to specific partitions using the `Assign` method (and never call the `Subscribe` method).
 
-* A group-rebalance is a stop-the-world event. 
-
 * You must specify a `GroupId` in your configuration. You must do this even if you don't utilize any group functionality.
 
+* It's fine to call `Consume()` with a timeout of 0 and this is a non blocking operation - you'll get a message if one is available, `null` if not.
 
 ### High Level Architecture 
 
