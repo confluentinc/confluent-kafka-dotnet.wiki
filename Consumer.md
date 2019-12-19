@@ -71,7 +71,7 @@ It's possible to write your consume loop such that your application is guarantee
 
 When v1.4 is released, you'll also be able to write stream processing applications (kafka -> kafka) with exactly-once semantics.
 
-#### Commit behavior with default configuration
+#### Default configuration behavior
 
 By default, `EnableAutoCommit`  and `EnableAutoOffsetStore` are both set to true.
 
