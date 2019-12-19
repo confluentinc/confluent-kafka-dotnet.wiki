@@ -1,5 +1,5 @@
 
-### How to use the clients:
+### How to use:
 * [Clients](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Client) - general information relevant to all client types
   * [Producer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Producer)
   * [Consumer](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Consumer)
