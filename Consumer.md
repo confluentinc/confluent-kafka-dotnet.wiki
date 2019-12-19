@@ -68,3 +68,11 @@ todo: is this information still current?
 The consumer automatically sends 'heartbeat' messages to the group controller every `HeartbeatIntervalMs` in a background thread. If the controller does not receive a heartbeat message within `SessionTimeoutMs` it assumes the `Consumer` has died, and kicks it out of the consumer group. If the consumer has not in fact died, it will automatically ask to rejoin the group when connectivity is re-established.
 
 `MaxPollIntervalMs` protects against the situation where the application processing logic may have become unresponsive, but the consumer's background thread is still diligently sending heartbeats to the group coordinator, so the consumer remains in the group. You must call `Consume` with a period not greater than `MaxPollIntervalMs` otherwise or the consumer will be kicked out of the group.
+
+### `ConsumeAsync`, `CommitAsync`
+
+We haven't implemented these yet. We want to, because they allow you to write more idiomatic C# code.
+
+If you are trying to set up a `HostedService`, instead consider setting up a dedicated background thread (tied to app lifetime) and do a standard sync consume loop in that. this is completely fine - just not idiomatic C# (everything is async these days). this approach will actually be measurably more performant than an async approach because that comes with a fair bit of overhead (compared to the # msgs / s you can get out of the kafka consumer!)
+
+Alternatively you could fake an async consume method using `await Task.Run(() => cosumer.Consumer(timeout))`. That has more overhead than approach #1, but will allow you to use the standard hosted service pattern (you'll still get 100's of thousands of messages a second out of it).
