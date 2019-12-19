@@ -1,4 +1,4 @@
-### Avoid Producing synchronously if at all possible
+### Avoid producing synchronously if at all possible
 
 You should be aware that producing synchronously will reduce maximum throughput dramatically. For example, you might achieve a rate of about 500,000 msg/s if you don't wait on the result of each produce call before sending the next. If you do, you'll get at best ~300 msg/s.
 
