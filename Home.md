@@ -27,3 +27,7 @@ Ben Stopford's microservices [blog](https://www.confluent.io/blog/data-dichotomy
 ### What is Confluent Platform? 
 
 Confluent Platform is an extended distribution of Apache Kafka. A good comparison of Apache Kafka, Confluent OSS and Confluent Enterprise can be found [here](https://www.confluent.io/product/compare/).
+
+### Breaking Changes Under Consideration for V2
+
+[Breaking API Changes Under Consideration](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Breaking-API-Changes-Under-Consideration)
